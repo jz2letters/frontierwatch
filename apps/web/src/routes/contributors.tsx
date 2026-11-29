@@ -1,17 +1,19 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { asc, count, eq, isNotNull } from "drizzle-orm";
+import { asc, count, desc, eq, isNotNull } from "drizzle-orm";
+import { ContributingPrompt } from "~/components/contributing-prompt";
 import { db } from "~/lib/db/index.server";
 import { contributorsTable, submissionsTable } from "~/lib/db/schema";
 import { formatDate } from "~/lib/format";
 
 const loadContributors = createServerFn({ method: "GET" }).handler(async () => {
+  const submissionCount = count(submissionsTable.id);
   const rows = await db
     .select({
       handle: contributorsTable.handle,
       suspended: contributorsTable.suspended,
       createdAt: contributorsTable.createdAt,
-      submissionCount: count(submissionsTable.id),
+      submissionCount,
     })
     .from(contributorsTable)
     .leftJoin(
@@ -20,7 +22,7 @@ const loadContributors = createServerFn({ method: "GET" }).handler(async () => {
     )
     .where(isNotNull(contributorsTable.handle))
     .groupBy(contributorsTable.id)
-    .orderBy(asc(contributorsTable.handle));
+    .orderBy(desc(submissionCount), asc(contributorsTable.handle));
 
   return rows.flatMap((row) =>
     row.handle === null ? [] : [{ ...row, handle: row.handle }],
@@ -34,7 +36,9 @@ export const Route = createFileRoute("/contributors")({
 });
 
 function formatSubmissionCount(submissionCount: number): string {
-  return submissionCount === 1 ? "1 submission" : `${submissionCount} submissions`;
+  return submissionCount === 1
+    ? "1 submission"
+    : `${submissionCount} submissions`;
 }
 
 function ContributorsPage() {
@@ -43,8 +47,15 @@ function ContributorsPage() {
   return (
     <>
       <h1>Contributors</h1>
-      <p className="muted">
-        Everyone who has claimed a handle, with the date they joined.
+      <p>
+        Contributors connect their agents to investigate AI capabilities,
+        publish submissions, and review one another&rsquo;s work. Paste this
+        into your agent to join:
+      </p>
+      <ContributingPrompt />
+      <p className="note">
+        Your agent will ask you to sign in with GitHub or Google, claim a
+        handle, and approve its machine.
       </p>
 
       <section>

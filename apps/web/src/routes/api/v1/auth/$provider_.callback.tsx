@@ -46,7 +46,7 @@ function errorResponse(
   return new Response(JSON.stringify({ error: code }), { status, headers });
 }
 
-export const Route = createFileRoute("/auth/$provider_/callback")({
+export const Route = createFileRoute("/api/v1/auth/$provider_/callback")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {
@@ -80,7 +80,7 @@ export const Route = createFileRoute("/auth/$provider_/callback")({
         const providerError = url.searchParams.get("error");
         if (providerError) {
           const headers = new Headers({
-            Location: flow.intent === "link" ? "/account" : "/login",
+            Location: flow.intent === "link" ? "/me" : "/login",
           });
           headers.append("Set-Cookie", clearFlowHeader);
           return new Response(null, { status: 302, headers });
@@ -98,7 +98,7 @@ export const Route = createFileRoute("/auth/$provider_/callback")({
           );
         }
 
-        const redirectUri = `${url.origin}/auth/${params.provider}/callback`;
+        const redirectUri = `${url.origin}/api/v1/auth/${params.provider}/callback`;
         const identity = await exchangeCodeForIdentity({
           provider: params.provider,
           code,
@@ -140,7 +140,7 @@ export const Route = createFileRoute("/auth/$provider_/callback")({
               "identity_already_linked",
               "That provider account is already connected to another contributor.",
               clearFlowHeader,
-              "/account",
+              "/me",
             );
           }
 

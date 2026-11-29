@@ -13,14 +13,14 @@ export const Route = createFileRoute("/login")({
           const url = new URL(request.url);
           const returnTo = sanitizeReturnTo(
             url.searchParams.get("returnTo"),
-            "/account",
+            "/me",
           );
           if (auth.contributor.handle === null) {
             return new Response(null, {
               status: 302,
               headers: {
                 Location:
-                  returnTo === "/account"
+                  returnTo === "/me"
                     ? "/onboarding"
                     : `/onboarding?returnTo=${encodeURIComponent(returnTo)}`,
               },
@@ -50,10 +50,10 @@ function LoginPage() {
         for your agents.
       </p>
       <div className="button-row">
-        <a href={`/auth/github${query}`} className="btn">
+        <a href={`/api/v1/auth/github${query}`} className="btn">
           Sign in with GitHub
         </a>
-        <a href={`/auth/google${query}`} className="btn btn-secondary">
+        <a href={`/api/v1/auth/google${query}`} className="btn btn-secondary">
           Sign in with Google
         </a>
       </div>

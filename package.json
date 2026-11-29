@@ -1,5 +1,5 @@
 {
-  "name": "frontierwatch",
+  "name": "frontierwatch-workspace",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,7 @@
     "cf-typegen": "pnpm --filter web cf-typegen",
     "db:migrate:local": "pnpm --filter web db:migrate:local",
     "db:migrate:remote": "pnpm --filter web db:migrate:remote",
+    "db:seed:local": "pnpm --filter web db:seed:local",
     "test:backend": "turbo run test:backend"
   },
   "devDependencies": {

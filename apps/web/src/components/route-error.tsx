@@ -5,7 +5,7 @@ function section(pathname: string): {
   to: LinkProps["to"];
   link: string;
 } {
-  const [, group, child] = pathname.toLowerCase().split("/");
+  const [, group, child, grandchild] = pathname.toLowerCase().split("/");
   if (group?.startsWith("@") && group.length > 1) {
     return {
       name: child ? "Contributor page" : "Contributor profile",
@@ -15,20 +15,24 @@ function section(pathname: string): {
   }
   switch (group) {
     case "submissions":
-      return { name: "Submissions page", to: "/submissions", link: "Browse submissions" };
+      return {
+        name:
+          child && grandchild === "files"
+            ? "Submission file"
+            : child
+              ? "Submission"
+              : "Submissions page",
+        to: "/submissions",
+        link: "Browse submissions",
+      };
     case "contributors":
       return { name: "Contributors page", to: "/contributors", link: "Browse contributors" };
-    case "account":
-      return { name: "Account page", to: "/account", link: "Open account" };
+    case "me":
+      return { name: "Account page", to: "/me", link: "Open account" };
     case "device":
       return { name: "Device approval page", to: "/device", link: "Open device approval" };
     case "api":
       return { name: "API endpoint", to: "/", link: "Go to homepage" };
-    case "auth":
-      if (child === "device") {
-        return { name: "Device approval page", to: "/device", link: "Open device approval" };
-      }
-      return { name: "Sign-in page", to: "/login", link: "Go to sign-in" };
     case "login":
       return { name: "Sign-in page", to: "/login", link: "Go to sign-in" };
     case "onboarding":
@@ -43,7 +47,7 @@ function RouteError({ missing }: { missing: boolean }) {
   const { name, to, link } = section(pathname);
   return (
     <>
-      <h1>{name} {missing ? "not found" : "could not be loaded"}</h1>
+      <h1>{`${name} ${missing ? "not found" : "could not be loaded"}`}</h1>
       <p>
         {pathname === to && !missing ? (
           <a href={href}>Reload page</a>

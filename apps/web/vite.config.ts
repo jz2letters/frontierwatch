@@ -6,7 +6,7 @@ import { codeInspectorPlugin } from 'code-inspector-plugin'
 import { fileURLToPath } from 'node:url'
 
 export default defineConfig(({ command, isPreview }) => ({
-  server: { port: 3000 },
+  server: { port: 3000, strictPort: true },
   resolve: { tsconfigPaths: true },
   plugins: [
     codeInspectorPlugin({

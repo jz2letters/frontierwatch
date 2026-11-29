@@ -140,6 +140,6 @@ export function decodeOAuthFlowState(
     state,
     codeVerifier,
     intent,
-    returnTo: sanitizeReturnTo(returnTo, intent === "link" ? "/account" : "/"),
+    returnTo: sanitizeReturnTo(returnTo, intent === "link" ? "/me" : "/"),
   };
 }

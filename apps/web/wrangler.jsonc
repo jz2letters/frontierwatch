@@ -12,6 +12,7 @@
     {
       "binding": "DB",
       "database_name": "frontierwatch-db",
+      "database_id": "07f8935e-83f1-4ef1-a6f7-95929e163e5c",
       "migrations_dir": "migrations",
     },
   ],
@@ -19,6 +20,11 @@
     {
       "binding": "STORAGE",
       "bucket_name": "frontierwatch-storage",
+    },
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
     },
   ],
   "secrets": {

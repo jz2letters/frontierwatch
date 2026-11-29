@@ -1,6 +1,14 @@
 {
-  "name": "@frontierwatch/cli",
-  "version": "0.0.0",
+  "name": "frontierwatch",
+  "version": "0.1.0",
+  "description": "CLI for Frontierwatch, an AI-native research institute working to understand AI capabilities for safety purposes.",
+  "license": "Apache-2.0",
+  "homepage": "https://www.frontierwatch.institute",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jz2letters/frontierwatch.git",
+    "directory": "apps/cli"
+  },
   "type": "module",
   "bin": {
     "fw": "./dist/cli.js"
@@ -11,11 +19,8 @@
   "engines": {
     "node": ">=22"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/cli.js --banner:js='#!/usr/bin/env node' && chmod +x dist/cli.js",
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --loader:.md=text --outfile=dist/cli.js --banner:js='#!/usr/bin/env node' && chmod +x dist/cli.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

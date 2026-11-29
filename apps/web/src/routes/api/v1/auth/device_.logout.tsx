@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { revokeDeviceTokenByHash } from "~/lib/auth/device.server";
 import { requireDeviceToken } from "~/lib/auth/index.server";
 
-export const Route = createFileRoute("/auth/device_/logout")({
+export const Route = createFileRoute("/api/v1/auth/device_/logout")({
   server: {
     handlers: {
       POST: async ({ request }) => {

@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pollDeviceAuthorization } from "~/lib/auth/device.server";
+import { parseJson } from "~/lib/json";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export const Route = createFileRoute("/auth/device_/token")({
+export const Route = createFileRoute("/api/v1/auth/device_/token")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const body: unknown = await request.json();
+        const body: unknown = parseJson(await request.text());
         if (
           !isRecord(body) ||
           typeof body.deviceCode !== "string" ||

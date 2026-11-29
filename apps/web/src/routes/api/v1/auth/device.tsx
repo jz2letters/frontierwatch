@@ -3,19 +3,20 @@ import {
   createDeviceAuthorization,
   normalizeDeviceLabel,
 } from "~/lib/auth/device.server";
+import { parseJson } from "~/lib/json";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export const Route = createFileRoute("/auth/device")({
+export const Route = createFileRoute("/api/v1/auth/device")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         let rawLabel: unknown = undefined;
         const contentType = request.headers.get("content-type") ?? "";
         if (contentType.includes("application/json")) {
-          const body: unknown = await request.json();
+          const body: unknown = parseJson(await request.text());
           if (!isRecord(body)) {
             return Response.json({ error: "invalid_request" }, { status: 400 });
           }

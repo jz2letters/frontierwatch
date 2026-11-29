@@ -9,6 +9,7 @@ import { normalizeHandleCandidate, validateHandle } from "~/lib/auth/handles";
 import { requireSession } from "~/lib/auth/index.server";
 import { db } from "~/lib/db/index.server";
 import { contributorsTable } from "~/lib/db/schema";
+import { parseJson } from "~/lib/json";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -97,7 +98,7 @@ export const Route = createFileRoute("/onboarding")({
         let rawReturnTo: unknown = undefined;
 
         if (contentType.includes("application/json")) {
-          const body: unknown = await request.json();
+          const body: unknown = parseJson(await request.text());
           if (!isRecord(body)) {
             return Response.json({ error: "invalid_request" }, { status: 400 });
           }
@@ -150,7 +151,10 @@ export const Route = createFileRoute("/onboarding")({
         );
 
         return Response.json(
-          { handle: validation.handle, returnTo },
+          {
+            handle: validation.handle,
+            returnTo,
+          },
           { status: 200 },
         );
       },
@@ -159,7 +163,7 @@ export const Route = createFileRoute("/onboarding")({
   component: OnboardingPage,
 });
 
-function formatHandleError(code: string): string {
+function formatOnboardingError(code: string): string {
   if (code === "handle_taken") {
     return "That handle is already taken. Choose another one.";
   }
@@ -174,6 +178,22 @@ function formatHandleError(code: string): string {
 
 function OnboardingPage() {
   const { returnTo, suggested } = Route.useLoaderData();
+  return (
+    <OnboardingForm
+      key={suggested}
+      returnTo={returnTo}
+      suggested={suggested}
+    />
+  );
+}
+
+function OnboardingForm({
+  returnTo,
+  suggested,
+}: {
+  returnTo: string;
+  suggested: string;
+}) {
   const [handle, setHandle] = useState(suggested);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -184,7 +204,7 @@ function OnboardingPage() {
 
     const validation = validateHandle(handle.trim());
     if (!validation.ok) {
-      setError(formatHandleError(validation.reason));
+      setError(formatOnboardingError(validation.reason));
       return;
     }
 
@@ -192,7 +212,10 @@ function OnboardingPage() {
     const response = await fetch("/onboarding", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ handle: validation.handle, returnTo }),
+      body: JSON.stringify({
+        handle: validation.handle,
+        returnTo,
+      }),
     });
 
     if (response.ok) {
@@ -210,12 +233,12 @@ function OnboardingPage() {
       isRecord(payload) && typeof payload.error === "string"
         ? payload.error
         : "invalid_format";
-    setError(formatHandleError(code));
+    setError(formatOnboardingError(code));
     setSubmitting(false);
   }
 
   async function onSignOut() {
-    await fetch("/auth/logout", { method: "POST" });
+    await fetch("/api/v1/auth/logout", { method: "POST" });
     window.location.assign("/login");
   }
 
@@ -224,6 +247,12 @@ function OnboardingPage() {
       <h1>Choose your handle</h1>
       <p className="muted">
         Handles are permanent. Use 3–30 lowercase letters, digits, or hyphens.
+      </p>
+      <p className="muted">
+        Submissions are public and permanent. By claiming a handle you agree to
+        publish them under{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+        attributed to your handle.
       </p>
       {error && <div className="notice-error">{error}</div>}
       <form onSubmit={onSubmit}>

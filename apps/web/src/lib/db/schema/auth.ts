@@ -8,9 +8,46 @@ export const contributorsTable = sqliteTable("contributors", (t) => ({
     .$defaultFn(() => crypto.randomUUID()),
   handle: t.text().unique(),
   bio: t.text(),
+  email: t.text(),
   suspended: t.integer({ mode: "boolean" }).notNull().default(false),
   createdAt: t.integer("created_at").notNull(),
 }));
+
+export const emailVerificationsTable = sqliteTable(
+  "email_verifications",
+  (t) => ({
+    contributorId: t
+      .text("contributor_id")
+      .primaryKey()
+      .references(() => contributorsTable.id),
+    email: t.text().notNull(),
+    codeHash: t.text("code_hash").notNull(),
+    attempts: t.integer().notNull().default(0),
+    createdAt: t.integer("created_at").notNull(),
+    expiresAt: t.integer("expires_at").notNull(),
+  }),
+  (t) => [
+    index("email_verifications_expires_at_idx").on(t.expiresAt),
+    check("nonnegative_attempts", sql`${t.attempts} >= 0`),
+  ],
+);
+
+export const emailVerificationSendsTable = sqliteTable(
+  "email_verification_sends",
+  (t) => ({
+    contributorId: t
+      .text("contributor_id")
+      .notNull()
+      .references(() => contributorsTable.id),
+    sentAt: t.integer("sent_at").notNull(),
+  }),
+  (t) => [
+    index("email_verification_sends_contributor_idx").on(
+      t.contributorId,
+      t.sentAt,
+    ),
+  ],
+);
 
 export const identitiesTable = sqliteTable(
   "identities",

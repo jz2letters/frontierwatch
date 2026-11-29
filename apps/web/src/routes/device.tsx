@@ -8,6 +8,7 @@ import {
   type DeviceDecision,
 } from "~/lib/auth/device.server";
 import { requireSession } from "~/lib/auth/index.server";
+import { parseJson } from "~/lib/json";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -102,7 +103,7 @@ export const Route = createFileRoute("/device")({
         let rawDecision: unknown = undefined;
 
         if (contentType.includes("application/json")) {
-          const body: unknown = await request.json();
+          const body: unknown = parseJson(await request.text());
           if (!isRecord(body)) {
             return Response.json({ error: "invalid_request" }, { status: 400 });
           }
@@ -153,7 +154,15 @@ export const Route = createFileRoute("/device")({
 });
 
 function DevicePage() {
-  const { handle, code, authorization } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  return <DeviceApproval key={data.code} {...data} />;
+}
+
+function DeviceApproval({
+  handle,
+  code,
+  authorization,
+}: ReturnType<typeof Route.useLoaderData>) {
   const navigate = useNavigate();
   const [inputCode, setInputCode] = useState(code);
   const [resultStatus, setResultStatus] = useState<
@@ -165,7 +174,6 @@ function DevicePage() {
   async function onLookup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    setResultStatus(null);
     await navigate({
       to: "/device",
       search: { code: inputCode.trim() || undefined },
@@ -285,6 +293,11 @@ function DevicePage() {
       ) : (
         <div>
           <p>Confirm that you want to sign in the following machine:</p>
+          <p className="muted">
+            Only approve if you just ran <code>fw login</code> yourself. The
+            machine name is chosen by whoever started the request, and approving
+            lets that machine publish under your handle for 90 days.
+          </p>
           <p>
             <strong>Machine:</strong> {authorization.label}
           </p>

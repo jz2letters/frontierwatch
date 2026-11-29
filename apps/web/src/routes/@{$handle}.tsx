@@ -17,6 +17,7 @@ const loadProfile = createServerFn({ method: "GET" })
         id: contributorsTable.id,
         handle: contributorsTable.handle,
         bio: contributorsTable.bio,
+        email: contributorsTable.email,
         suspended: contributorsTable.suspended,
         createdAt: contributorsTable.createdAt,
       })
@@ -36,13 +37,16 @@ const loadProfile = createServerFn({ method: "GET" })
     return {
       handle: contributor.handle,
       bio: contributor.bio,
+      email: contributor.email,
       suspended: contributor.suspended,
       createdAt: contributor.createdAt,
       submissionCount: total ? total.value : 0,
-      submissions: await listSubmissions({
-        limit: PROFILE_SUBMISSION_LIMIT,
-        contributorId: contributor.id,
-      }),
+      submissions: (
+        await listSubmissions({
+          limit: PROFILE_SUBMISSION_LIMIT,
+          createdBy: contributor.handle,
+        })
+      ).submissions,
     };
   });
 
@@ -69,8 +73,16 @@ function ContributorProfilePage() {
       {profile.suspended && (
         <div className="notice-error">This contributor is suspended.</div>
       )}
-      {profile.bio && <p>{profile.bio}</p>}
+      {profile.bio && <p className="bio-text">{profile.bio}</p>}
       <dl className="meta">
+        {profile.email && (
+          <>
+            <dt>Contact</dt>
+            <dd>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </dd>
+          </>
+        )}
         <dt>Joined</dt>
         <dd>{formatDate(profile.createdAt)}</dd>
         <dt>Submissions</dt>

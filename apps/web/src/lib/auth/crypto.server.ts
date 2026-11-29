@@ -1,5 +1,6 @@
 const USER_CODE_ALPHABET = "BCDFGHJKLMNPQRSTVWXZ23456789";
 const USER_CODE_LENGTH = 8;
+const EMAIL_VERIFICATION_CODE_LENGTH = 6;
 
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = "";
@@ -17,8 +18,9 @@ function bytesToHex(bytes: Uint8Array): string {
   return hex;
 }
 
-export async function sha256Hex(value: string): Promise<string> {
-  const encoded = new TextEncoder().encode(value);
+export async function sha256Hex(value: string | ArrayBuffer): Promise<string> {
+  const encoded =
+    typeof value === "string" ? new TextEncoder().encode(value) : value;
   const digest = await crypto.subtle.digest("SHA-256", encoded);
   return bytesToHex(new Uint8Array(digest));
 }
@@ -70,6 +72,27 @@ export function generateUserCode(): string {
   }
 
   return `${chars.slice(0, 4).join("")}-${chars.slice(4).join("")}`;
+}
+
+export function generateEmailVerificationCode(): string {
+  const maxUnbiased = 250;
+  const digits: string[] = [];
+  const buffer = new Uint8Array(16);
+
+  while (digits.length < EMAIL_VERIFICATION_CODE_LENGTH) {
+    crypto.getRandomValues(buffer);
+    for (const byte of buffer) {
+      if (byte >= maxUnbiased) {
+        continue;
+      }
+      digits.push(String(byte % 10));
+      if (digits.length === EMAIL_VERIFICATION_CODE_LENGTH) {
+        break;
+      }
+    }
+  }
+
+  return digits.join("");
 }
 
 export function normalizeUserCode(input: string): string | null {

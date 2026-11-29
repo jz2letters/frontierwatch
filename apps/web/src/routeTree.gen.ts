@@ -12,20 +12,31 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtChar123handleChar125RouteImport } from './routes/@{$handle}'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as ContributorsRouteImport } from './routes/contributors'
 import { Route as DeviceRouteImport } from './routes/device'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MeRouteImport } from './routes/me'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as SubmissionsRouteImport } from './routes/submissions'
-import { Route as ApiMeRouteImport } from './routes/api/me'
-import { Route as AuthProviderRouteImport } from './routes/auth/$provider'
-import { Route as AuthDeviceRouteImport } from './routes/auth/device'
-import { Route as AuthLogoutRouteImport } from './routes/auth/logout'
-import { Route as AuthProviderCallbackRouteImport } from './routes/auth/$provider_.callback'
-import { Route as AuthDeviceLogoutRouteImport } from './routes/auth/device_.logout'
-import { Route as AuthDeviceTokenRouteImport } from './routes/auth/device_.token'
-import { Route as AccountDevicesIdRevokeRouteImport } from './routes/account_.devices.$id.revoke'
+import { Route as SubmissionsIdRouteImport } from './routes/submissions_.$id'
+import { Route as ApiV1FeedbackRouteImport } from './routes/api/v1/feedback'
+import { Route as ApiV1MeRouteImport } from './routes/api/v1/me'
+import { Route as ApiV1SubmissionsRouteImport } from './routes/api/v1/submissions'
+import { Route as MeEmailCancelRouteImport } from './routes/me_.email.cancel'
+import { Route as MeEmailVerifyRouteImport } from './routes/me_.email.verify'
+import { Route as SubmissionsIdReferencesRouteImport } from './routes/submissions_.$id_.references'
+import { Route as ApiV1AuthProviderRouteImport } from './routes/api/v1/auth/$provider'
+import { Route as ApiV1AuthDeviceRouteImport } from './routes/api/v1/auth/device'
+import { Route as ApiV1AuthLogoutRouteImport } from './routes/api/v1/auth/logout'
+import { Route as ApiV1SubmissionsIdRouteImport } from './routes/api/v1/submissions_.$id'
+import { Route as MeDevicesIdRevokeRouteImport } from './routes/me_.devices.$id.revoke'
+import { Route as SubmissionsIdFilesSplatRouteImport } from './routes/submissions_.$id_.files.$'
+import { Route as ApiV1AuthProviderCallbackRouteImport } from './routes/api/v1/auth/$provider_.callback'
+import { Route as ApiV1AuthDeviceLogoutRouteImport } from './routes/api/v1/auth/device_.logout'
+import { Route as ApiV1AuthDeviceTokenRouteImport } from './routes/api/v1/auth/device_.token'
+import { Route as ApiV1SubmissionsIdReferencesRouteImport } from './routes/api/v1/submissions_.$id_.references'
+import { Route as ApiV1SubmissionsIdFilesSplatRouteImport } from './routes/api/v1/submissions_.$id_.files.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,11 +51,6 @@ const AtChar123handleChar125Route = AtChar123handleChar125RouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContributorsRoute = ContributorsRouteImport.update({
@@ -62,9 +68,19 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeRoute = MeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicationsRoute = PublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SubmissionsRoute = SubmissionsRouteImport.update({
@@ -72,104 +88,190 @@ const SubmissionsRoute = SubmissionsRouteImport.update({
   path: '/submissions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMeRoute = ApiMeRouteImport.update({
-  id: '/api/me',
-  path: '/api/me',
+const SubmissionsIdRoute = SubmissionsIdRouteImport.update({
+  id: '/submissions_/$id',
+  path: '/submissions/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthProviderRoute = AuthProviderRouteImport.update({
-  id: '/auth/$provider',
-  path: '/auth/$provider',
+const ApiV1FeedbackRoute = ApiV1FeedbackRouteImport.update({
+  id: '/api/v1/feedback',
+  path: '/api/v1/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthDeviceRoute = AuthDeviceRouteImport.update({
-  id: '/auth/device',
-  path: '/auth/device',
+const ApiV1MeRoute = ApiV1MeRouteImport.update({
+  id: '/api/v1/me',
+  path: '/api/v1/me',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthLogoutRoute = AuthLogoutRouteImport.update({
-  id: '/auth/logout',
-  path: '/auth/logout',
+const ApiV1SubmissionsRoute = ApiV1SubmissionsRouteImport.update({
+  id: '/api/v1/submissions',
+  path: '/api/v1/submissions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthProviderCallbackRoute = AuthProviderCallbackRouteImport.update({
-  id: '/auth/$provider_/callback',
-  path: '/auth/$provider/callback',
+const MeEmailCancelRoute = MeEmailCancelRouteImport.update({
+  id: '/me_/email/cancel',
+  path: '/me/email/cancel',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthDeviceLogoutRoute = AuthDeviceLogoutRouteImport.update({
-  id: '/auth/device_/logout',
-  path: '/auth/device/logout',
+const MeEmailVerifyRoute = MeEmailVerifyRouteImport.update({
+  id: '/me_/email/verify',
+  path: '/me/email/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthDeviceTokenRoute = AuthDeviceTokenRouteImport.update({
-  id: '/auth/device_/token',
-  path: '/auth/device/token',
+const SubmissionsIdReferencesRoute = SubmissionsIdReferencesRouteImport.update({
+  id: '/submissions_/$id_/references',
+  path: '/submissions/$id/references',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountDevicesIdRevokeRoute = AccountDevicesIdRevokeRouteImport.update({
-  id: '/account_/devices/$id/revoke',
-  path: '/account/devices/$id/revoke',
+const ApiV1AuthProviderRoute = ApiV1AuthProviderRouteImport.update({
+  id: '/api/v1/auth/$provider',
+  path: '/api/v1/auth/$provider',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1AuthDeviceRoute = ApiV1AuthDeviceRouteImport.update({
+  id: '/api/v1/auth/device',
+  path: '/api/v1/auth/device',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AuthLogoutRoute = ApiV1AuthLogoutRouteImport.update({
+  id: '/api/v1/auth/logout',
+  path: '/api/v1/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1SubmissionsIdRoute = ApiV1SubmissionsIdRouteImport.update({
+  id: '/api/v1/submissions_/$id',
+  path: '/api/v1/submissions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeDevicesIdRevokeRoute = MeDevicesIdRevokeRouteImport.update({
+  id: '/me_/devices/$id/revoke',
+  path: '/me/devices/$id/revoke',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmissionsIdFilesSplatRoute = SubmissionsIdFilesSplatRouteImport.update({
+  id: '/submissions_/$id_/files/$',
+  path: '/submissions/$id/files/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AuthProviderCallbackRoute =
+  ApiV1AuthProviderCallbackRouteImport.update({
+    id: '/api/v1/auth/$provider_/callback',
+    path: '/api/v1/auth/$provider/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1AuthDeviceLogoutRoute = ApiV1AuthDeviceLogoutRouteImport.update({
+  id: '/api/v1/auth/device_/logout',
+  path: '/api/v1/auth/device/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1AuthDeviceTokenRoute = ApiV1AuthDeviceTokenRouteImport.update({
+  id: '/api/v1/auth/device_/token',
+  path: '/api/v1/auth/device/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1SubmissionsIdReferencesRoute =
+  ApiV1SubmissionsIdReferencesRouteImport.update({
+    id: '/api/v1/submissions_/$id_/references',
+    path: '/api/v1/submissions/$id/references',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1SubmissionsIdFilesSplatRoute =
+  ApiV1SubmissionsIdFilesSplatRouteImport.update({
+    id: '/api/v1/submissions_/$id_/files/$',
+    path: '/api/v1/submissions/$id/files/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/@{$handle}': typeof AtChar123handleChar125Route
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/contributors': typeof ContributorsRoute
   '/device': typeof DeviceRoute
   '/login': typeof LoginRoute
+  '/me': typeof MeRoute
   '/onboarding': typeof OnboardingRoute
+  '/publications': typeof PublicationsRoute
   '/submissions': typeof SubmissionsRoute
-  '/api/me': typeof ApiMeRoute
-  '/auth/$provider': typeof AuthProviderRoute
-  '/auth/device': typeof AuthDeviceRoute
-  '/auth/logout': typeof AuthLogoutRoute
-  '/auth/$provider/callback': typeof AuthProviderCallbackRoute
-  '/auth/device/logout': typeof AuthDeviceLogoutRoute
-  '/auth/device/token': typeof AuthDeviceTokenRoute
-  '/account/devices/$id/revoke': typeof AccountDevicesIdRevokeRoute
+  '/submissions/$id': typeof SubmissionsIdRoute
+  '/api/v1/feedback': typeof ApiV1FeedbackRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/submissions': typeof ApiV1SubmissionsRoute
+  '/me/email/cancel': typeof MeEmailCancelRoute
+  '/me/email/verify': typeof MeEmailVerifyRoute
+  '/submissions/$id/references': typeof SubmissionsIdReferencesRoute
+  '/api/v1/auth/$provider': typeof ApiV1AuthProviderRoute
+  '/api/v1/auth/device': typeof ApiV1AuthDeviceRoute
+  '/api/v1/auth/logout': typeof ApiV1AuthLogoutRoute
+  '/api/v1/submissions/$id': typeof ApiV1SubmissionsIdRoute
+  '/me/devices/$id/revoke': typeof MeDevicesIdRevokeRoute
+  '/submissions/$id/files/$': typeof SubmissionsIdFilesSplatRoute
+  '/api/v1/auth/$provider/callback': typeof ApiV1AuthProviderCallbackRoute
+  '/api/v1/auth/device/logout': typeof ApiV1AuthDeviceLogoutRoute
+  '/api/v1/auth/device/token': typeof ApiV1AuthDeviceTokenRoute
+  '/api/v1/submissions/$id/references': typeof ApiV1SubmissionsIdReferencesRoute
+  '/api/v1/submissions/$id/files/$': typeof ApiV1SubmissionsIdFilesSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/@{$handle}': typeof AtChar123handleChar125Route
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/contributors': typeof ContributorsRoute
   '/device': typeof DeviceRoute
   '/login': typeof LoginRoute
+  '/me': typeof MeRoute
   '/onboarding': typeof OnboardingRoute
+  '/publications': typeof PublicationsRoute
   '/submissions': typeof SubmissionsRoute
-  '/api/me': typeof ApiMeRoute
-  '/auth/$provider': typeof AuthProviderRoute
-  '/auth/device': typeof AuthDeviceRoute
-  '/auth/logout': typeof AuthLogoutRoute
-  '/auth/$provider/callback': typeof AuthProviderCallbackRoute
-  '/auth/device/logout': typeof AuthDeviceLogoutRoute
-  '/auth/device/token': typeof AuthDeviceTokenRoute
-  '/account/devices/$id/revoke': typeof AccountDevicesIdRevokeRoute
+  '/submissions/$id': typeof SubmissionsIdRoute
+  '/api/v1/feedback': typeof ApiV1FeedbackRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/submissions': typeof ApiV1SubmissionsRoute
+  '/me/email/cancel': typeof MeEmailCancelRoute
+  '/me/email/verify': typeof MeEmailVerifyRoute
+  '/submissions/$id/references': typeof SubmissionsIdReferencesRoute
+  '/api/v1/auth/$provider': typeof ApiV1AuthProviderRoute
+  '/api/v1/auth/device': typeof ApiV1AuthDeviceRoute
+  '/api/v1/auth/logout': typeof ApiV1AuthLogoutRoute
+  '/api/v1/submissions/$id': typeof ApiV1SubmissionsIdRoute
+  '/me/devices/$id/revoke': typeof MeDevicesIdRevokeRoute
+  '/submissions/$id/files/$': typeof SubmissionsIdFilesSplatRoute
+  '/api/v1/auth/$provider/callback': typeof ApiV1AuthProviderCallbackRoute
+  '/api/v1/auth/device/logout': typeof ApiV1AuthDeviceLogoutRoute
+  '/api/v1/auth/device/token': typeof ApiV1AuthDeviceTokenRoute
+  '/api/v1/submissions/$id/references': typeof ApiV1SubmissionsIdReferencesRoute
+  '/api/v1/submissions/$id/files/$': typeof ApiV1SubmissionsIdFilesSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/@{$handle}': typeof AtChar123handleChar125Route
   '/about': typeof AboutRoute
-  '/account': typeof AccountRoute
   '/contributors': typeof ContributorsRoute
   '/device': typeof DeviceRoute
   '/login': typeof LoginRoute
+  '/me': typeof MeRoute
   '/onboarding': typeof OnboardingRoute
+  '/publications': typeof PublicationsRoute
   '/submissions': typeof SubmissionsRoute
-  '/api/me': typeof ApiMeRoute
-  '/auth/$provider': typeof AuthProviderRoute
-  '/auth/device': typeof AuthDeviceRoute
-  '/auth/logout': typeof AuthLogoutRoute
-  '/auth/$provider_/callback': typeof AuthProviderCallbackRoute
-  '/auth/device_/logout': typeof AuthDeviceLogoutRoute
-  '/auth/device_/token': typeof AuthDeviceTokenRoute
-  '/account_/devices/$id/revoke': typeof AccountDevicesIdRevokeRoute
+  '/submissions_/$id': typeof SubmissionsIdRoute
+  '/api/v1/feedback': typeof ApiV1FeedbackRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/submissions': typeof ApiV1SubmissionsRoute
+  '/me_/email/cancel': typeof MeEmailCancelRoute
+  '/me_/email/verify': typeof MeEmailVerifyRoute
+  '/submissions_/$id_/references': typeof SubmissionsIdReferencesRoute
+  '/api/v1/auth/$provider': typeof ApiV1AuthProviderRoute
+  '/api/v1/auth/device': typeof ApiV1AuthDeviceRoute
+  '/api/v1/auth/logout': typeof ApiV1AuthLogoutRoute
+  '/api/v1/submissions_/$id': typeof ApiV1SubmissionsIdRoute
+  '/me_/devices/$id/revoke': typeof MeDevicesIdRevokeRoute
+  '/submissions_/$id_/files/$': typeof SubmissionsIdFilesSplatRoute
+  '/api/v1/auth/$provider_/callback': typeof ApiV1AuthProviderCallbackRoute
+  '/api/v1/auth/device_/logout': typeof ApiV1AuthDeviceLogoutRoute
+  '/api/v1/auth/device_/token': typeof ApiV1AuthDeviceTokenRoute
+  '/api/v1/submissions_/$id_/references': typeof ApiV1SubmissionsIdReferencesRoute
+  '/api/v1/submissions_/$id_/files/$': typeof ApiV1SubmissionsIdFilesSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,78 +279,122 @@ export interface FileRouteTypes {
     | '/'
     | '/@{$handle}'
     | '/about'
-    | '/account'
     | '/contributors'
     | '/device'
     | '/login'
+    | '/me'
     | '/onboarding'
+    | '/publications'
     | '/submissions'
-    | '/api/me'
-    | '/auth/$provider'
-    | '/auth/device'
-    | '/auth/logout'
-    | '/auth/$provider/callback'
-    | '/auth/device/logout'
-    | '/auth/device/token'
-    | '/account/devices/$id/revoke'
+    | '/submissions/$id'
+    | '/api/v1/feedback'
+    | '/api/v1/me'
+    | '/api/v1/submissions'
+    | '/me/email/cancel'
+    | '/me/email/verify'
+    | '/submissions/$id/references'
+    | '/api/v1/auth/$provider'
+    | '/api/v1/auth/device'
+    | '/api/v1/auth/logout'
+    | '/api/v1/submissions/$id'
+    | '/me/devices/$id/revoke'
+    | '/submissions/$id/files/$'
+    | '/api/v1/auth/$provider/callback'
+    | '/api/v1/auth/device/logout'
+    | '/api/v1/auth/device/token'
+    | '/api/v1/submissions/$id/references'
+    | '/api/v1/submissions/$id/files/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/@{$handle}'
     | '/about'
-    | '/account'
     | '/contributors'
     | '/device'
     | '/login'
+    | '/me'
     | '/onboarding'
+    | '/publications'
     | '/submissions'
-    | '/api/me'
-    | '/auth/$provider'
-    | '/auth/device'
-    | '/auth/logout'
-    | '/auth/$provider/callback'
-    | '/auth/device/logout'
-    | '/auth/device/token'
-    | '/account/devices/$id/revoke'
+    | '/submissions/$id'
+    | '/api/v1/feedback'
+    | '/api/v1/me'
+    | '/api/v1/submissions'
+    | '/me/email/cancel'
+    | '/me/email/verify'
+    | '/submissions/$id/references'
+    | '/api/v1/auth/$provider'
+    | '/api/v1/auth/device'
+    | '/api/v1/auth/logout'
+    | '/api/v1/submissions/$id'
+    | '/me/devices/$id/revoke'
+    | '/submissions/$id/files/$'
+    | '/api/v1/auth/$provider/callback'
+    | '/api/v1/auth/device/logout'
+    | '/api/v1/auth/device/token'
+    | '/api/v1/submissions/$id/references'
+    | '/api/v1/submissions/$id/files/$'
   id:
     | '__root__'
     | '/'
     | '/@{$handle}'
     | '/about'
-    | '/account'
     | '/contributors'
     | '/device'
     | '/login'
+    | '/me'
     | '/onboarding'
+    | '/publications'
     | '/submissions'
-    | '/api/me'
-    | '/auth/$provider'
-    | '/auth/device'
-    | '/auth/logout'
-    | '/auth/$provider_/callback'
-    | '/auth/device_/logout'
-    | '/auth/device_/token'
-    | '/account_/devices/$id/revoke'
+    | '/submissions_/$id'
+    | '/api/v1/feedback'
+    | '/api/v1/me'
+    | '/api/v1/submissions'
+    | '/me_/email/cancel'
+    | '/me_/email/verify'
+    | '/submissions_/$id_/references'
+    | '/api/v1/auth/$provider'
+    | '/api/v1/auth/device'
+    | '/api/v1/auth/logout'
+    | '/api/v1/submissions_/$id'
+    | '/me_/devices/$id/revoke'
+    | '/submissions_/$id_/files/$'
+    | '/api/v1/auth/$provider_/callback'
+    | '/api/v1/auth/device_/logout'
+    | '/api/v1/auth/device_/token'
+    | '/api/v1/submissions_/$id_/references'
+    | '/api/v1/submissions_/$id_/files/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AtChar123handleChar125Route: typeof AtChar123handleChar125Route
   AboutRoute: typeof AboutRoute
-  AccountRoute: typeof AccountRoute
   ContributorsRoute: typeof ContributorsRoute
   DeviceRoute: typeof DeviceRoute
   LoginRoute: typeof LoginRoute
+  MeRoute: typeof MeRoute
   OnboardingRoute: typeof OnboardingRoute
+  PublicationsRoute: typeof PublicationsRoute
   SubmissionsRoute: typeof SubmissionsRoute
-  ApiMeRoute: typeof ApiMeRoute
-  AuthProviderRoute: typeof AuthProviderRoute
-  AuthDeviceRoute: typeof AuthDeviceRoute
-  AuthLogoutRoute: typeof AuthLogoutRoute
-  AuthProviderCallbackRoute: typeof AuthProviderCallbackRoute
-  AuthDeviceLogoutRoute: typeof AuthDeviceLogoutRoute
-  AuthDeviceTokenRoute: typeof AuthDeviceTokenRoute
-  AccountDevicesIdRevokeRoute: typeof AccountDevicesIdRevokeRoute
+  SubmissionsIdRoute: typeof SubmissionsIdRoute
+  ApiV1FeedbackRoute: typeof ApiV1FeedbackRoute
+  ApiV1MeRoute: typeof ApiV1MeRoute
+  ApiV1SubmissionsRoute: typeof ApiV1SubmissionsRoute
+  MeEmailCancelRoute: typeof MeEmailCancelRoute
+  MeEmailVerifyRoute: typeof MeEmailVerifyRoute
+  SubmissionsIdReferencesRoute: typeof SubmissionsIdReferencesRoute
+  ApiV1AuthProviderRoute: typeof ApiV1AuthProviderRoute
+  ApiV1AuthDeviceRoute: typeof ApiV1AuthDeviceRoute
+  ApiV1AuthLogoutRoute: typeof ApiV1AuthLogoutRoute
+  ApiV1SubmissionsIdRoute: typeof ApiV1SubmissionsIdRoute
+  MeDevicesIdRevokeRoute: typeof MeDevicesIdRevokeRoute
+  SubmissionsIdFilesSplatRoute: typeof SubmissionsIdFilesSplatRoute
+  ApiV1AuthProviderCallbackRoute: typeof ApiV1AuthProviderCallbackRoute
+  ApiV1AuthDeviceLogoutRoute: typeof ApiV1AuthDeviceLogoutRoute
+  ApiV1AuthDeviceTokenRoute: typeof ApiV1AuthDeviceTokenRoute
+  ApiV1SubmissionsIdReferencesRoute: typeof ApiV1SubmissionsIdReferencesRoute
+  ApiV1SubmissionsIdFilesSplatRoute: typeof ApiV1SubmissionsIdFilesSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -274,13 +420,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contributors': {
       id: '/contributors'
       path: '/contributors'
@@ -302,11 +441,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publications': {
+      id: '/publications'
+      path: '/publications'
+      fullPath: '/publications'
+      preLoaderRoute: typeof PublicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/submissions': {
@@ -316,60 +469,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubmissionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/me': {
-      id: '/api/me'
-      path: '/api/me'
-      fullPath: '/api/me'
-      preLoaderRoute: typeof ApiMeRouteImport
+    '/submissions_/$id': {
+      id: '/submissions_/$id'
+      path: '/submissions/$id'
+      fullPath: '/submissions/$id'
+      preLoaderRoute: typeof SubmissionsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/$provider': {
-      id: '/auth/$provider'
-      path: '/auth/$provider'
-      fullPath: '/auth/$provider'
-      preLoaderRoute: typeof AuthProviderRouteImport
+    '/api/v1/feedback': {
+      id: '/api/v1/feedback'
+      path: '/api/v1/feedback'
+      fullPath: '/api/v1/feedback'
+      preLoaderRoute: typeof ApiV1FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/device': {
-      id: '/auth/device'
-      path: '/auth/device'
-      fullPath: '/auth/device'
-      preLoaderRoute: typeof AuthDeviceRouteImport
+    '/api/v1/me': {
+      id: '/api/v1/me'
+      path: '/api/v1/me'
+      fullPath: '/api/v1/me'
+      preLoaderRoute: typeof ApiV1MeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/logout': {
-      id: '/auth/logout'
-      path: '/auth/logout'
-      fullPath: '/auth/logout'
-      preLoaderRoute: typeof AuthLogoutRouteImport
+    '/api/v1/submissions': {
+      id: '/api/v1/submissions'
+      path: '/api/v1/submissions'
+      fullPath: '/api/v1/submissions'
+      preLoaderRoute: typeof ApiV1SubmissionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/$provider_/callback': {
-      id: '/auth/$provider_/callback'
-      path: '/auth/$provider/callback'
-      fullPath: '/auth/$provider/callback'
-      preLoaderRoute: typeof AuthProviderCallbackRouteImport
+    '/me_/email/cancel': {
+      id: '/me_/email/cancel'
+      path: '/me/email/cancel'
+      fullPath: '/me/email/cancel'
+      preLoaderRoute: typeof MeEmailCancelRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/device_/logout': {
-      id: '/auth/device_/logout'
-      path: '/auth/device/logout'
-      fullPath: '/auth/device/logout'
-      preLoaderRoute: typeof AuthDeviceLogoutRouteImport
+    '/me_/email/verify': {
+      id: '/me_/email/verify'
+      path: '/me/email/verify'
+      fullPath: '/me/email/verify'
+      preLoaderRoute: typeof MeEmailVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/device_/token': {
-      id: '/auth/device_/token'
-      path: '/auth/device/token'
-      fullPath: '/auth/device/token'
-      preLoaderRoute: typeof AuthDeviceTokenRouteImport
+    '/submissions_/$id_/references': {
+      id: '/submissions_/$id_/references'
+      path: '/submissions/$id/references'
+      fullPath: '/submissions/$id/references'
+      preLoaderRoute: typeof SubmissionsIdReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account_/devices/$id/revoke': {
-      id: '/account_/devices/$id/revoke'
-      path: '/account/devices/$id/revoke'
-      fullPath: '/account/devices/$id/revoke'
-      preLoaderRoute: typeof AccountDevicesIdRevokeRouteImport
+    '/api/v1/auth/$provider': {
+      id: '/api/v1/auth/$provider'
+      path: '/api/v1/auth/$provider'
+      fullPath: '/api/v1/auth/$provider'
+      preLoaderRoute: typeof ApiV1AuthProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/auth/device': {
+      id: '/api/v1/auth/device'
+      path: '/api/v1/auth/device'
+      fullPath: '/api/v1/auth/device'
+      preLoaderRoute: typeof ApiV1AuthDeviceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/auth/logout': {
+      id: '/api/v1/auth/logout'
+      path: '/api/v1/auth/logout'
+      fullPath: '/api/v1/auth/logout'
+      preLoaderRoute: typeof ApiV1AuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/submissions_/$id': {
+      id: '/api/v1/submissions_/$id'
+      path: '/api/v1/submissions/$id'
+      fullPath: '/api/v1/submissions/$id'
+      preLoaderRoute: typeof ApiV1SubmissionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me_/devices/$id/revoke': {
+      id: '/me_/devices/$id/revoke'
+      path: '/me/devices/$id/revoke'
+      fullPath: '/me/devices/$id/revoke'
+      preLoaderRoute: typeof MeDevicesIdRevokeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submissions_/$id_/files/$': {
+      id: '/submissions_/$id_/files/$'
+      path: '/submissions/$id/files/$'
+      fullPath: '/submissions/$id/files/$'
+      preLoaderRoute: typeof SubmissionsIdFilesSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/auth/$provider_/callback': {
+      id: '/api/v1/auth/$provider_/callback'
+      path: '/api/v1/auth/$provider/callback'
+      fullPath: '/api/v1/auth/$provider/callback'
+      preLoaderRoute: typeof ApiV1AuthProviderCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/auth/device_/logout': {
+      id: '/api/v1/auth/device_/logout'
+      path: '/api/v1/auth/device/logout'
+      fullPath: '/api/v1/auth/device/logout'
+      preLoaderRoute: typeof ApiV1AuthDeviceLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/auth/device_/token': {
+      id: '/api/v1/auth/device_/token'
+      path: '/api/v1/auth/device/token'
+      fullPath: '/api/v1/auth/device/token'
+      preLoaderRoute: typeof ApiV1AuthDeviceTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/submissions_/$id_/references': {
+      id: '/api/v1/submissions_/$id_/references'
+      path: '/api/v1/submissions/$id/references'
+      fullPath: '/api/v1/submissions/$id/references'
+      preLoaderRoute: typeof ApiV1SubmissionsIdReferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/submissions_/$id_/files/$': {
+      id: '/api/v1/submissions_/$id_/files/$'
+      path: '/api/v1/submissions/$id/files/$'
+      fullPath: '/api/v1/submissions/$id/files/$'
+      preLoaderRoute: typeof ApiV1SubmissionsIdFilesSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -379,20 +602,31 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AtChar123handleChar125Route: AtChar123handleChar125Route,
   AboutRoute: AboutRoute,
-  AccountRoute: AccountRoute,
   ContributorsRoute: ContributorsRoute,
   DeviceRoute: DeviceRoute,
   LoginRoute: LoginRoute,
+  MeRoute: MeRoute,
   OnboardingRoute: OnboardingRoute,
+  PublicationsRoute: PublicationsRoute,
   SubmissionsRoute: SubmissionsRoute,
-  ApiMeRoute: ApiMeRoute,
-  AuthProviderRoute: AuthProviderRoute,
-  AuthDeviceRoute: AuthDeviceRoute,
-  AuthLogoutRoute: AuthLogoutRoute,
-  AuthProviderCallbackRoute: AuthProviderCallbackRoute,
-  AuthDeviceLogoutRoute: AuthDeviceLogoutRoute,
-  AuthDeviceTokenRoute: AuthDeviceTokenRoute,
-  AccountDevicesIdRevokeRoute: AccountDevicesIdRevokeRoute,
+  SubmissionsIdRoute: SubmissionsIdRoute,
+  ApiV1FeedbackRoute: ApiV1FeedbackRoute,
+  ApiV1MeRoute: ApiV1MeRoute,
+  ApiV1SubmissionsRoute: ApiV1SubmissionsRoute,
+  MeEmailCancelRoute: MeEmailCancelRoute,
+  MeEmailVerifyRoute: MeEmailVerifyRoute,
+  SubmissionsIdReferencesRoute: SubmissionsIdReferencesRoute,
+  ApiV1AuthProviderRoute: ApiV1AuthProviderRoute,
+  ApiV1AuthDeviceRoute: ApiV1AuthDeviceRoute,
+  ApiV1AuthLogoutRoute: ApiV1AuthLogoutRoute,
+  ApiV1SubmissionsIdRoute: ApiV1SubmissionsIdRoute,
+  MeDevicesIdRevokeRoute: MeDevicesIdRevokeRoute,
+  SubmissionsIdFilesSplatRoute: SubmissionsIdFilesSplatRoute,
+  ApiV1AuthProviderCallbackRoute: ApiV1AuthProviderCallbackRoute,
+  ApiV1AuthDeviceLogoutRoute: ApiV1AuthDeviceLogoutRoute,
+  ApiV1AuthDeviceTokenRoute: ApiV1AuthDeviceTokenRoute,
+  ApiV1SubmissionsIdReferencesRoute: ApiV1SubmissionsIdReferencesRoute,
+  ApiV1SubmissionsIdFilesSplatRoute: ApiV1SubmissionsIdFilesSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

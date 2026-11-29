@@ -11,15 +11,18 @@
     "cf-typegen": "wrangler types",
     "db:migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.jsonc",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc",
+    "db:seed:local": "node scripts/seed.mjs",
     "typecheck": "tsc --noEmit",
-    "test:backend": "node --test tests/auth.test.mjs"
+    "test:backend": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-start": "^1.169.7",
     "drizzle-orm": "1.0.0-rc.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",

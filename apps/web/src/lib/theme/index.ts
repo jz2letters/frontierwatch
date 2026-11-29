@@ -10,13 +10,20 @@ export const NEXT_THEME: Record<Theme, Theme> = {
 const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 export const THEME_INIT_SCRIPT = `(() => {
-  const stored = localStorage.getItem("${THEME_STORAGE_KEY}");
-  if (stored === "dark" || stored === "light") {
-    document.documentElement.dataset.theme = stored;
-  }
+  const apply = (value) => {
+    if (value === "dark" || value === "light") {
+      document.documentElement.dataset.theme = value;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+  };
+  apply(localStorage.getItem("${THEME_STORAGE_KEY}"));
+  window.addEventListener("storage", (event) => {
+    if (event.key === "${THEME_STORAGE_KEY}" || event.key === null) {
+      apply(localStorage.getItem("${THEME_STORAGE_KEY}"));
+    }
+  });
 })();`;
-
-const listeners = new Set<() => void>();
 
 export function parseTheme(value: string | null | undefined): Theme | null {
   return value === "dark" || value === "light" ? value : null;
@@ -34,48 +41,7 @@ export function getTheme(): Theme {
   return getStoredTheme() ?? getSystemTheme();
 }
 
-function applyTheme(theme: Theme | null): void {
-  if (theme) {
-    document.documentElement.dataset.theme = theme;
-  } else {
-    delete document.documentElement.dataset.theme;
-  }
-}
-
-function notifyListeners(): void {
-  for (const listener of listeners) {
-    listener();
-  }
-}
-
 export function setTheme(theme: Theme): void {
   window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  applyTheme(theme);
-  notifyListeners();
-}
-
-export function subscribeTheme(listener: () => void): () => void {
-  listeners.add(listener);
-
-  const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY);
-  const onMediaChange = () => {
-    if (!getStoredTheme()) {
-      listener();
-    }
-  };
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === THEME_STORAGE_KEY || event.key === null) {
-      applyTheme(getStoredTheme());
-      listener();
-    }
-  };
-
-  mediaQuery.addEventListener("change", onMediaChange);
-  window.addEventListener("storage", onStorage);
-
-  return () => {
-    listeners.delete(listener);
-    mediaQuery.removeEventListener("change", onMediaChange);
-    window.removeEventListener("storage", onStorage);
-  };
+  document.documentElement.dataset.theme = theme;
 }

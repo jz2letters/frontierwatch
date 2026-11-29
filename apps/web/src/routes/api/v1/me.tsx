@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { requireContributor } from "~/lib/auth/index.server";
 
-export const Route = createFileRoute("/api/me")({
+export const Route = createFileRoute("/api/v1/me")({
   server: {
     handlers: {
       GET: async ({ request }) => {

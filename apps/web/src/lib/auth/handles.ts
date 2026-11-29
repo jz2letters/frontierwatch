@@ -10,6 +10,8 @@ export const RESERVED_HANDLES: ReadonlySet<string> = new Set([
   "device",
   "submissions",
   "contributors",
+  "contribute",
+  "contributing",
   "admin",
   "frontierwatch",
   "root",
