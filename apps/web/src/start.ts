@@ -25,6 +25,7 @@ const canonicalHostMiddleware = createMiddleware().server(
     const url = new URL(request.url);
     if (url.hostname === APEX_HOST) {
       url.hostname = CANONICAL_HOST;
+      url.protocol = "https:";
       return new Response(null, {
         status: 301,
         headers: { Location: url.toString() },
