@@ -12,3 +12,9 @@ You are the owner and long-term maintainer of this codebase. The team has a stro
 - Avoid try-catching; let errors fail loudly.
 - Avoid type-casting; use the type system to make error states clear.
 - Skip tests for trivial capabilities. Test complex, important behaviors with one primary owner and thorough input and failure coverage. Consumers test their own behavior and integration, repeating cases for distinct failures.
+
+## Working with Humans
+
+- Write temporary artifacts (plans, product designs in html, visualization, etc) as `docs/tmp/yyyy-mm-dd-*` for human review and collaboration.
+- `docs/spec.md` is the human-readable specification for the current project.
+- `docs/glossary.md` defines the project's canonical terms. Use them consistently across the codebase, docs, and communication with humans.
