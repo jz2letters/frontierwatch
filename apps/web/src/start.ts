@@ -17,6 +17,23 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+const APEX_HOST = "frontierwatch.institute";
+const CANONICAL_HOST = "www.frontierwatch.institute";
+
+const canonicalHostMiddleware = createMiddleware().server(
+  async ({ request, next }) => {
+    const url = new URL(request.url);
+    if (url.hostname === APEX_HOST) {
+      url.hostname = CANONICAL_HOST;
+      return new Response(null, {
+        status: 301,
+        headers: { Location: url.toString() },
+      });
+    }
+    return next();
+  },
+);
+
 const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
   const result = await next();
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
@@ -28,5 +45,9 @@ const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => 
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [securityHeadersMiddleware, csrfMiddleware],
+  requestMiddleware: [
+    canonicalHostMiddleware,
+    securityHeadersMiddleware,
+    csrfMiddleware,
+  ],
 }));

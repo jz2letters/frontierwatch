@@ -22,6 +22,8 @@ Claimed handles use 3–30 lowercase ASCII letters, digits, or hyphens, with a l
 
 Every response sets `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Content-Security-Policy` that forbids framing and limits images to the site itself. Markdown therefore renders images attached to the submission but not remote images, which are outside the immutable record. File downloads are served as attachments with `Content-Security-Policy: sandbox`.
 
+The site is served from `www.frontierwatch.institute`. Requests to the apex domain `frontierwatch.institute` are permanently redirected to the same path on `www`.
+
 ## Licensing
 
 Contributors publish submissions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the handle claim page and the contributing guide state this. Frontierwatch publications use the same license. The source code is licensed under [Apache-2.0](../LICENSE).
