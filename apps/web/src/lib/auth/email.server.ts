@@ -87,9 +87,6 @@ export async function requestEmailVerification(options: {
       cooldownCutoff,
       EMAIL_VERIFICATION_MAX_SENDS_PER_WINDOW,
     ),
-    env.DB.prepare(
-      "INSERT INTO email_verifications (contributor_id, email, code_hash, attempts, created_at, expires_at) SELECT ?1, ?2, ?3, 0, ?4, ?5 WHERE changes() = 1 ON CONFLICT(contributor_id) DO UPDATE SET email = excluded.email, code_hash = excluded.code_hash, attempts = 0, created_at = excluded.created_at, expires_at = excluded.expires_at",
-    ).bind(options.contributorId, options.email, codeHash, now, expiresAt),
   ]);
 
   if (!sendResult || sendResult.meta.changes !== 1) {
@@ -118,7 +115,7 @@ export async function requestEmailVerification(options: {
   const escapedHandle = escapeHtml(options.handle);
   const escapedEmail = escapeHtml(options.email);
 
-  await env.EMAIL.send({
+  const delivery = env.EMAIL.send({
     from: VERIFICATION_SENDER,
     to: options.email,
     subject: "Verify your Frontierwatch contact email",
@@ -141,6 +138,21 @@ export async function requestEmailVerification(options: {
       "<p>If you did not request this change, you can ignore this email.</p>",
     ].join(""),
   });
+
+  await delivery.catch(async (error: unknown) => {
+    await env.DB.prepare(
+      "DELETE FROM email_verification_sends WHERE contributor_id = ? AND sent_at = ?",
+    )
+      .bind(options.contributorId, now)
+      .run();
+    throw error;
+  });
+
+  await env.DB.prepare(
+    "INSERT INTO email_verifications (contributor_id, email, code_hash, attempts, created_at, expires_at) VALUES (?, ?, ?, 0, ?, ?) ON CONFLICT(contributor_id) DO UPDATE SET email = excluded.email, code_hash = excluded.code_hash, attempts = 0, created_at = excluded.created_at, expires_at = excluded.expires_at",
+  )
+    .bind(options.contributorId, options.email, codeHash, now, expiresAt)
+    .run();
 
   return {
     ok: true,
