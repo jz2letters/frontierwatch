@@ -296,7 +296,7 @@ describe("auth and device login integration", () => {
   }
 
   async function oauthFlow(provider, jar, options = {}) {
-    const startUrl = new URL(`${workerOrigin}/api/v1/auth/${provider}`);
+    const startUrl = new URL(`${workerOrigin}/auth/${provider}`);
     if (options.intent) {
       startUrl.searchParams.set("intent", options.intent);
     }
@@ -459,18 +459,18 @@ describe("auth and device login integration", () => {
 
   test("OAuth scopes, state checks, cancellation, and onboarding flow", async () => {
     const missingStateRes = await fetch(
-      `${workerOrigin}/api/v1/auth/github/callback?code=abc`,
+      `${workerOrigin}/auth/github/callback?code=abc`,
       { redirect: "manual" },
     );
     assert.equal(missingStateRes.status, 400);
 
     const mismatchJar = new CookieJar();
-    const startMismatch = await fetch(`${workerOrigin}/api/v1/auth/github`, {
+    const startMismatch = await fetch(`${workerOrigin}/auth/github`, {
       redirect: "manual",
     });
     mismatchJar.capture(startMismatch);
     const mismatchedRes = await fetch(
-      `${workerOrigin}/api/v1/auth/github/callback?code=abc&state=wrong-state`,
+      `${workerOrigin}/auth/github/callback?code=abc&state=wrong-state`,
       {
         redirect: "manual",
         headers: { Cookie: mismatchJar.header() },
@@ -747,7 +747,7 @@ describe("auth and device login integration", () => {
     });
     assert.equal(unknownBearerWithCookie.status, 401);
 
-    const crossOriginLogout = await fetch(`${workerOrigin}/api/v1/auth/logout`, {
+    const crossOriginLogout = await fetch(`${workerOrigin}/auth/logout`, {
       method: "POST",
       headers: {
         Origin: "https://evil.example",
@@ -756,7 +756,7 @@ describe("auth and device login integration", () => {
     });
     assert.equal(crossOriginLogout.status, 403);
 
-    const missingOriginLogout = await fetch(`${workerOrigin}/api/v1/auth/logout`, {
+    const missingOriginLogout = await fetch(`${workerOrigin}/auth/logout`, {
       method: "POST",
       headers: {
         Cookie: jar.header(),
@@ -1577,7 +1577,7 @@ describe("auth and device login integration", () => {
     fakeOAuth.state.nextGithubUser = { id: 4001, login: "device-owner" };
     await oauthFlow("github", freshJar);
     const oldSessionHeader = freshJar.header();
-    const logoutRes = await fetch(`${workerOrigin}/api/v1/auth/logout`, {
+    const logoutRes = await fetch(`${workerOrigin}/auth/logout`, {
       method: "POST",
       headers: {
         Origin: workerOrigin,

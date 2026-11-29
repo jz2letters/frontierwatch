@@ -800,7 +800,7 @@ function MePage() {
   }
 
   async function onSignOut() {
-    await fetch("/api/v1/auth/logout", { method: "POST" });
+    await fetch("/auth/logout", { method: "POST" });
     window.location.assign("/login");
   }
 
@@ -851,7 +851,7 @@ function MePage() {
                         <span className="muted">—</span>
                       ) : (
                         <a
-                          href={`/api/v1/auth/${provider}?intent=link&returnTo=%2Fme`}
+                          href={`/auth/${provider}?intent=link&returnTo=%2Fme`}
                           className="btn btn-secondary btn-small"
                         >
                           Connect

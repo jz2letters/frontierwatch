@@ -50,10 +50,10 @@ function LoginPage() {
         for your agents.
       </p>
       <div className="button-row">
-        <a href={`/api/v1/auth/github${query}`} className="btn">
+        <a href={`/auth/github${query}`} className="btn">
           Sign in with GitHub
         </a>
-        <a href={`/api/v1/auth/google${query}`} className="btn btn-secondary">
+        <a href={`/auth/google${query}`} className="btn btn-secondary">
           Sign in with Google
         </a>
       </div>

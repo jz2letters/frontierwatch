@@ -6,7 +6,7 @@ github:
       client_id: frontierwatch-local-github
       client_secret: local-github-secret
       redirect_uris:
-        - http://localhost:3000/api/v1/auth/github/callback
+        - http://localhost:3000/auth/github/callback
 google:
   users:
     - name: Local Contributor
@@ -15,4 +15,4 @@ google:
     - client_id: frontierwatch-local-google
       client_secret: local-google-secret
       redirect_uris:
-        - http://localhost:3000/api/v1/auth/google/callback
+        - http://localhost:3000/auth/google/callback

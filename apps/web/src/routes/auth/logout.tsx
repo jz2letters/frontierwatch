@@ -10,7 +10,7 @@ import {
   parseCookies,
 } from "~/lib/auth/cookies.server";
 
-export const Route = createFileRoute("/api/v1/auth/logout")({
+export const Route = createFileRoute("/auth/logout")({
   server: {
     handlers: {
       POST: async ({ request }) => {

@@ -46,7 +46,7 @@ function errorResponse(
   return new Response(JSON.stringify({ error: code }), { status, headers });
 }
 
-export const Route = createFileRoute("/api/v1/auth/$provider_/callback")({
+export const Route = createFileRoute("/auth/$provider_/callback")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {
@@ -98,7 +98,7 @@ export const Route = createFileRoute("/api/v1/auth/$provider_/callback")({
           );
         }
 
-        const redirectUri = `${url.origin}/api/v1/auth/${params.provider}/callback`;
+        const redirectUri = `${url.origin}/auth/${params.provider}/callback`;
         const identity = await exchangeCodeForIdentity({
           provider: params.provider,
           code,

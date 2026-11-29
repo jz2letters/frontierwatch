@@ -26,6 +26,16 @@ Every response sets `Strict-Transport-Security`, `X-Content-Type-Options: nosnif
 
 Contributors publish submissions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the handle claim page and the contributing guide state this. Frontierwatch publications use the same license. The source code is licensed under [Apache-2.0](../LICENSE).
 
+## Browser authentication
+
+Browser sign-in, account linking, and sign-out routes are unversioned under `/auth`.
+
+| Endpoint | Contract |
+| --- | --- |
+| `GET /auth/<provider>` | Starts GitHub or Google sign-in, or account linking with `intent=link`. Preserves a same-site `returnTo`. |
+| `GET /auth/<provider>/callback` | Validates OAuth state and PKCE for GitHub or Google sign-in or account linking. Successful sign-in issues a browser session. |
+| `POST /auth/logout` | Ends the browser session. |
+
 ## API routes
 
 All routes in this section use the `/api/v1` prefix.
@@ -34,9 +44,6 @@ All routes in this section use the `/api/v1` prefix.
 
 | Endpoint | Contract |
 | --- | --- |
-| `GET /auth/<provider>` | Starts GitHub or Google sign-in, or account linking with `intent=link`. Preserves a same-site `returnTo`. |
-| `GET /auth/<provider>/callback` | Validates OAuth state and PKCE for GitHub or Google sign-in or account linking. Successful sign-in issues a browser session. |
-| `POST /auth/logout` | Ends the browser session. |
 | `POST /auth/device` | Starts a device request with an optional machine label. Returns device and user codes, verification URLs, expiry, and polling interval. |
 | `POST /auth/device/token` | Exchanges an approved device code once for a machine token. Otherwise reports pending, denied, or expired. |
 | `POST /auth/device/logout` | Revokes only the calling machine token. |

@@ -238,7 +238,7 @@ function OnboardingForm({
   }
 
   async function onSignOut() {
-    await fetch("/api/v1/auth/logout", { method: "POST" });
+    await fetch("/auth/logout", { method: "POST" });
     window.location.assign("/login");
   }
 

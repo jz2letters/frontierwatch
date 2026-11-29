@@ -12,7 +12,7 @@ import {
 import { createPkceChallenge, randomBase64Url } from "~/lib/auth/crypto.server";
 import { buildAuthorizeUrl, isOAuthProvider } from "~/lib/auth/providers.server";
 
-export const Route = createFileRoute("/api/v1/auth/$provider")({
+export const Route = createFileRoute("/auth/$provider")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/api/v1/auth/$provider")({
         const state = randomBase64Url(32);
         const codeVerifier = randomBase64Url(32);
         const codeChallenge = await createPkceChallenge(codeVerifier);
-        const redirectUri = `${url.origin}/api/v1/auth/${params.provider}/callback`;
+        const redirectUri = `${url.origin}/auth/${params.provider}/callback`;
 
         const authorizeUrl = buildAuthorizeUrl({
           provider: params.provider,
