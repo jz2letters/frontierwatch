@@ -13,7 +13,7 @@
 
 Onboarding, device approval, and account management require a browser session. Redirects to `/login` or `/onboarding` preserve `returnTo`.
 
-Every page offers a theme switcher that cycles system, dark, and light. The choice is stored in the `fw_theme` cookie.
+Every page offers a theme switcher that toggles between dark and light. First-time visitors follow their system theme until they choose one, and the preference is stored in browser storage (`fw_theme`).
 
 Claimed handles use 3–30 lowercase ASCII letters, digits, or hyphens, with a letter or digit at each end. Admins provision `jz` directly in D1. [Reserved handles](../apps/web/src/lib/auth/handles.ts)
 
