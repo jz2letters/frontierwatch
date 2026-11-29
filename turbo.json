@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": ["CLOUDFLARE_AUTH_PROFILE", "NPM_CONFIG_USERCONFIG"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false
+    },
+    "test:backend": {
+      "dependsOn": ["build", "@frontierwatch/cli#build"],
+      "cache": false
+    }
+  }
+}

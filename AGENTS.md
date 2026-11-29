@@ -15,6 +15,8 @@ You are the owner and long-term maintainer of this codebase. The team has a stro
 
 ## Working with Humans
 
-- Write temporary artifacts (plans, product designs in html, visualization, etc) as `docs/tmp/yyyy-mm-dd-*` for human review and collaboration.
+- `local/notes/` is for human working notes and open questions.
+- Write agent-produced plans, design drafts, and visualizations under `local/artifacts/yyyy-mm-dd-*` for human review. Create the directory as needed.
 - `docs/spec.md` is the human-readable specification for the current project.
 - `docs/glossary.md` defines the project's canonical terms. Use them consistently across the codebase, docs, and communication with humans.
+- We use GitHub only for source tracking. We deploy changes directly from local machines.

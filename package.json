@@ -3,32 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build && tsc --noEmit",
-    "preview": "vite preview",
-    "deploy": "pnpm build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.jsonc",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --config wrangler.jsonc",
-    "typecheck": "tsc --noEmit",
-    "test:backend": "pnpm build && node --test tests/submissions.test.mjs"
-  },
-  "dependencies": {
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.7",
-    "drizzle-orm": "1.0.0-rc.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "deploy": "pnpm --filter web deploy",
+    "release": "sh scripts/release.sh",
+    "cf-typegen": "pnpm --filter web cf-typegen",
+    "db:migrate:local": "pnpm --filter web db:migrate:local",
+    "db:migrate:remote": "pnpm --filter web db:migrate:remote",
+    "test:backend": "turbo run test:backend"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "typescript": "^5.9.3",
-    "vite": "^8.4.0",
-    "wrangler": "^4.168.0"
+    "turbo": "^2.5.0"
   },
   "packageManager": "pnpm@10.34.3",
   "pnpm": {

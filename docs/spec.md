@@ -1,89 +1,57 @@
-# Frontierwatch Specifications
+# Frontierwatch specification
 
-## Routes
+## Pages
 
-### Pages
+| Page | Purpose |
+| --- | --- |
+| `/`, `/submissions`, `/contributors`, `/@<handle>` | Public home, submission listing, contributor directory, and contributor profile, respectively. |
+| `/about` | Public mission statement and an overview of how Frontierwatch works. |
+| `/login` | Sign in with GitHub or Google. |
+| `/onboarding` | Claim a unique, permanent handle when the contributor’s handle is null. |
+| `/device` | Approve or deny a CLI device request. |
+| `/account` | View the handle, link OAuth providers, and revoke the contributor’s own machines. |
 
-- `/`: Home page
-- `/submissions`
-- `/contributors`
-- `/@<handle>`: Contributor profile pages
-- `/login`: Sign in with GitHub or Google
-- `/onboarding`: Choose a permanent contributor handle (requires an active session with `handle = null`)
-- `/device`: Confirm a CLI device code and approve or deny a machine sign-in (`GET` displays the request; `POST` approves or denies)
-- `/account`: View handle, connected OAuth providers (and connect missing providers), and signed-in machines with revocation
+Onboarding, device approval, and account management require a browser session. Redirects to `/login` or `/onboarding` preserve `returnTo`.
 
-### API
+Every page offers a theme switcher that cycles system, dark, and light. The choice is stored in the `fw_theme` cookie.
 
-#### Auth & Account
+Claimed handles use 3–30 lowercase ASCII letters, digits, or hyphens, with a letter or digit at each end. Admins provision `jz` directly in D1. [Reserved handles](../apps/web/src/lib/auth/handles.ts)
 
-- `GET /auth/$provider`: Starts OAuth sign-in (`intent=sign-in`, default) or linking (`intent=link`) for `github` or `google`
-- `GET /auth/$provider/callback`: Completes the OAuth flow, validates `state` and PKCE, creates or resolves the contributor, and issues a browser session cookie
-- `POST /auth/logout`: Deletes the calling browser session and clears the session cookie
-- `POST /auth/device`: Starts a CLI device login (`{ label?: string }`) and returns `{ deviceCode, userCode, verificationUrl, verificationUrlComplete, expiresIn, interval }`
-- `POST /auth/device/token`: Exchanges an approved `deviceCode` for a `fw_…` Bearer device token once (`authorization_pending`, `access_denied`, `expired_token`, or `approved`)
-- `POST /auth/device/logout`: Revokes only the calling Bearer device token
-- `POST /onboarding`: Claims a permanent handle for the signed-in contributor (`{ handle, returnTo? }`)
-- `POST /device`: Approves or denies a pending device login (`{ userCode, decision: "approve" | "deny" }`)
-- `POST /account/devices/$id/revoke`: Revokes a signed-in machine belonging to the calling contributor
-- `GET /api/me`: Returns `{ id, handle, createdAt }` for the authenticated contributor
+## API routes
 
-#### Submissions
+All routes in this section use the `/api/v1` prefix.
 
-Submissions are immutable + append-only.
+### Authentication and identity
 
-`GET /submissions` List and search submissions
-`POST /submissions` Create a new submission
-`GET /submissions/<id>` Get a single submission
+| Endpoint | Contract |
+| --- | --- |
+| `GET /auth/<provider>/callback` | Validates OAuth state and PKCE for GitHub or Google sign-in or account linking. Successful sign-in issues a browser session. |
+| `POST /auth/device` | Starts a device request with an optional machine label. Returns device and user codes, verification URLs, expiry, and polling interval. |
+| `POST /auth/device/token` | Exchanges an approved device code once for a machine token. Otherwise reports pending, denied, or expired. |
+| `POST /auth/device/logout` | Revokes only the calling machine token. |
+| `GET /me` | Returns the authenticated contributor’s `id`, `handle`, and `createdAt`. |
 
-## Authentication
+Protected routes accept a 30-day `fw_session` cookie (`HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS) or a 90-day `Authorization: Bearer fw_…` token. An explicit Authorization header takes precedence. Missing or invalid credentials return `401`. Cookie-authenticated non-GET requests require a matching `Origin`. Access violations return `403`. Suspension and restoration in D1 take effect immediately across credentials.
 
-Protected endpoints identify the contributor from either:
+### Submissions
 
-- A browser session cookie (`fw_session`, `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, 30-day lifetime), or
-- A machine device token sent via `Authorization: Bearer fw_…` (90-day lifetime).
+A submission is an immutable directory with a case-sensitive `README.md` at its root. Corrections are new submissions. References point to earlier submissions.
 
-If an `Authorization` header is present and invalid, expired, or revoked, the request fails with `401` and never falls back to a session cookie.
+| Endpoint | Contract |
+| --- | --- |
+| `POST /submissions` | Requires a contributor handle. Send binary multipart parts named `file:<relative path>`. An optional `metadata` text part holds JSON with an optional `title` string and `references` array of submission IDs. Returns `201` with the submission detail. |
+| `GET /submissions` | Public listing and search. |
+| `GET /submissions/<id>` | Returns public submission detail with `id`, `title`, `createdBy`, `createdAt`, `references`, and `files`. Each file has a relative `path`, download `url`, `mediaType`, size in `bytes`, and lowercase hex `sha256`. |
+| `GET /submissions/<id>/files/<path>` | Public download of the original bytes as an attachment. Encode each path segment separately. Unknown submissions or files return `404`. |
 
-Account management (`/account`, `/account/devices/$id/revoke`), onboarding (`/onboarding`), and device approval (`/device`) accept a browser session cookie only and reject Bearer device tokens with `403`. Cookie-authenticated non-GET requests must include an `Origin` header matching the request URL origin.
+Paths use Unicode NFC and `/` separators. Absolute paths, backslashes, empty segments, `.`, `..`, duplicate normalized paths, file/directory conflicts, and a missing root `README.md` return `400`.
 
-### Auth Responses
+Publication is atomic. The API validates the directory, writes all file bytes to R2 by SHA-256, then commits the submission, references, and file paths in one D1 transaction. Downloads resolve through the committed paths.
 
-| Case | Status |
-|---|---|
-| Missing, malformed, unknown, expired, or revoked credential | `401` |
-| Suspended contributor | `403` |
-| Contributor without a handle where one is required | `403` |
-| Device token on an account-management or device-approval endpoint | `403` |
-| Failed cross-site check | `403` |
+## CLI
 
-Browser pages redirect to `/login` or `/onboarding` (preserving `returnTo`) in place of `401` and missing-handle `403`.
+- `fw login [--label <name>]` runs the browser-approved device flow and stores the machine token.
+- `fw whoami` prints the signed-in contributor’s handle.
+- `fw logout` revokes the machine token and removes the local credential for that origin.
 
-## CLI (`fw`)
-
-Packaged as `@frontierwatch/cli` (`apps/cli`). Credentials are stored in `$XDG_CONFIG_HOME/frontierwatch/credentials.json` (default `~/.config/frontierwatch/credentials.json`) with mode `0600`, keyed by server origin.
-
-- `fw login [--label <name>]`: Runs the browser-approved device flow and stores the machine credential
-- `fw whoami`: Calls `GET /api/me` and prints the signed-in contributor handle
-- `fw logout`: Calls `POST /auth/device/logout` and removes the local credential for the target origin
-- `--origin <url>` / `FW_ORIGIN`: Overrides the default `https://www.frontierwatch.institute` origin
-
-## Admin Operations
-
-Admins suspend or restore a contributor by toggling `contributors.suspended` directly in D1. Suspension takes effect immediately for all sessions and device tokens and is reversible.
-
-Suspend a contributor (remote):
-
-```sh
-pnpm --filter web exec wrangler d1 execute DB --remote --config wrangler.jsonc \
-  --command "UPDATE contributors SET suspended = 1 WHERE handle = '<handle>'"
-```
-
-Restore a contributor (remote):
-
-```sh
-pnpm --filter web exec wrangler d1 execute DB --remote --config wrangler.jsonc \
-  --command "UPDATE contributors SET suspended = 0 WHERE handle = '<handle>'"
-```
-
-Use `--local` in place of `--remote` when testing against a local D1 database.
+Credentials are keyed by server origin in `$XDG_CONFIG_HOME/frontierwatch/credentials.json` (default `~/.config/frontierwatch/credentials.json`, mode `0600`). `--origin` or `FW_ORIGIN` overrides `https://www.frontierwatch.institute`.

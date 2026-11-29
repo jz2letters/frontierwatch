@@ -1,0 +1,18 @@
+github:
+  users:
+    - login: local-contributor
+  oauth_apps:
+    - name: Frontierwatch
+      client_id: frontierwatch-local-github
+      client_secret: local-github-secret
+      redirect_uris:
+        - http://localhost:3000/auth/github/callback
+google:
+  users:
+    - name: Local Contributor
+      email: contributor@example.test
+  oauth_clients:
+    - client_id: frontierwatch-local-google
+      client_secret: local-google-secret
+      redirect_uris:
+        - http://localhost:3000/auth/google/callback

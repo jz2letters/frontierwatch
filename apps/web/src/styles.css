@@ -1,0 +1,374 @@
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("/fonts/lmmono10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Mono";
+  src: url("/fonts/lmmonolt10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#fbf1c7, #282828);
+  --ink: light-dark(#3c3836, #ebdbb2);
+  --strong: light-dark(#282828, #fbf1c7);
+  --rule: light-dark(#a89984, #7c6f64);
+  --muted: light-dark(#7c6f64, #a89984);
+  --faint: light-dark(#d5c4a1, #504945);
+  --heading: light-dark(#b57614, #fabd2f);
+  --hover: light-dark(#af3a03, #fabd2f);
+  --bad: light-dark(#9d0006, #fb4934);
+  --ok: light-dark(#79740e, #b8bb26);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Latin Modern Mono", "CMU Typewriter Text", "Courier New", Courier, monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--strong);
+  text-wrap: balance;
+}
+
+h2 {
+  color: var(--heading);
+}
+
+h2::before {
+  content: "# ";
+  color: var(--rule);
+}
+
+h1 + *,
+h2 + * {
+  margin-top: 0.5rem;
+}
+
+p + p,
+p + form,
+p + div,
+form + p {
+  margin-top: 0.75rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--hover);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+code {
+  font: inherit;
+  color: var(--strong);
+}
+
+.site-header,
+main.page {
+  max-width: calc(72ch + 3rem);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.site-header {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 3ch;
+}
+
+.site-brand,
+.site-nav {
+  font-size: 0.875rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--strong);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 2ch;
+}
+
+.site-nav a,
+.theme-switcher {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"],
+.theme-switcher:hover {
+  color: var(--ink);
+}
+
+.theme-switcher {
+  font: inherit;
+  inline-size: 8ch;
+  text-align: start;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+main.page {
+  padding-top: clamp(2.5rem, 10vh, 6rem);
+  padding-bottom: 4rem;
+}
+
+.block + .block,
+section + section,
+.block + section,
+h1 ~ section {
+  margin-top: 3rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.rows li + li {
+  margin-top: 0.75rem;
+}
+
+.meta {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 3ch;
+}
+
+.meta dt {
+  color: var(--muted);
+}
+
+.button-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2ch;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 2ch;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--ground);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--hover);
+  border-color: var(--hover);
+  color: var(--ground);
+}
+
+.btn-secondary {
+  background: none;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.btn-secondary:hover {
+  background: none;
+  color: var(--hover);
+}
+
+.btn-danger {
+  background: none;
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.btn-danger:hover {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--ground);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+label.field-label {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+input.text-input {
+  display: block;
+  width: 100%;
+  max-width: 40ch;
+  margin-top: 0.25rem;
+  padding: 0.25rem 1ch;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.code-display {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 2ch;
+  border: 1px solid var(--faint);
+  color: var(--strong);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.notice-error,
+.notice-success {
+  margin-block: 1rem;
+  padding: 0.5rem 2ch;
+  border: 1px solid currentColor;
+}
+
+.notice-error {
+  color: var(--bad);
+}
+
+.notice-success {
+  color: var(--ok);
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3ch;
+  padding: 0.5rem 0;
+}
+
+.list-item + .list-item {
+  border-top: 1px dashed var(--faint);
+}
+
+@media (min-width: 40rem) {
+  .rows li {
+    display: grid;
+    column-gap: 3ch;
+    align-items: baseline;
+  }
+
+  .rows li + li {
+    margin-top: 0.25rem;
+  }
+
+  .rows li > :last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .submission-rows li {
+    grid-template-columns: 6ch 1fr max-content 10ch;
+  }
+
+  .contributor-rows li {
+    grid-template-columns: 1fr max-content 10ch;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .rows li > * {
+    display: block;
+  }
+}
