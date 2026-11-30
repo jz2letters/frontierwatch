@@ -78,6 +78,7 @@ function SiteHeader() {
         <Link to="/submissions">submissions</Link>
         <Link to="/contributors">contributors</Link>
         <Link to="/me">me</Link>
+        <a href="https://github.com/jz2letters/frontierwatch">github</a>
       </nav>
       <ThemeSwitcher />
     </header>
