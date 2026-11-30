@@ -21,4 +21,4 @@ You are the owner and long-term maintainer of this codebase. The team has a stro
 - `docs/spec.md` is the human-readable specification for the current project.
 - `DEVELOPMENT.md` holds local development and release instructions. Keep `README.md` about the project itself.
 - `docs/glossary.md` defines the project's canonical terms. Use them consistently across the codebase, docs, and communication with humans.
-- We use GitHub only for source tracking. We deploy changes directly from local machines.
+- `main` is always production-ready: pushes to `main` deploy the web app and apply D1 migrations via Cloudflare Workers Builds, and Conventional Commits touching `apps/cli` drive automated CLI releases via Release Please. Keep migrations backward-compatible with the previous Worker and finalized before merging to `main`.
