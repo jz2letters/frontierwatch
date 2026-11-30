@@ -48,6 +48,11 @@ function AboutPage() {
         <p>
           Submissions and publications are licensed under{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          The platform source code is open source under{" "}
+          <a href="https://github.com/jz2letters/frontierwatch">
+            Apache-2.0 on GitHub
+          </a>
+          .
         </p>
       </section>
     </>

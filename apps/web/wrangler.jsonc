@@ -1,6 +1,5 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "account_id": "f1824e45c65015aef9c87ac6936df53b",
   "name": "frontierwatch",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],

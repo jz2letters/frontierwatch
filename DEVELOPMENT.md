@@ -26,7 +26,7 @@ pnpm dev
 - **Web app & D1 migrations (Cloudflare Workers Builds):** Configured on the `frontierwatch` Worker to build and deploy `main` only (with non-production/PR builds disabled for public repo safety). Root directory `/`, build command `pnpm --filter web build`, deploy command:
 
   ```sh
-  pnpm --filter web exec wrangler d1 migrations apply DB --remote --config wrangler.jsonc --yes && pnpm --filter web exec wrangler deploy --config dist/server/wrangler.json
+  pnpm --filter web exec wrangler d1 migrations apply DB --remote --config wrangler.jsonc --force && pnpm --filter web exec wrangler deploy --config dist/server/wrangler.json
   ```
 
   Keep migrations backward-compatible with the previous Worker because it can still serve traffic after migrations run.
@@ -52,7 +52,7 @@ pnpm --filter web exec wrangler whoami
 npm whoami --registry=https://registry.npmjs.org
 ```
 
-Wrangler stores the named profile in its user credential store. npm uses `~/.npmrc` by default. If you use direnv, you can put the profile export in your Git-ignored `.envrc` and run `direnv allow`.
+Wrangler stores the named profile in its user credential store. npm uses `~/.npmrc` by default. If you use direnv, you can put `export CLOUDFLARE_AUTH_PROFILE=frontierwatch` (and `export CLOUDFLARE_ACCOUNT_ID=...` if your Cloudflare login has access to multiple accounts) in your Git-ignored `.envrc` and run `direnv allow`.
 
 Before each manual CLI publication, set the version in `apps/cli/package.json` (and `.release-please-manifest.json`) to the version you intend to publish. npm requires a previously unpublished version.
 

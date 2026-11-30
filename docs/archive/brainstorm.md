@@ -23,5 +23,3 @@ Some ideas
 11. Privacy-Preserving Whistleblowing: ZK-Email / Semaphore proofs let an insider prove “I hold a DKIM-signed email from @lab.com” without revealing who they are.
 12. Labs should be able to self-report as well
 13. The main tradeoff in this platform is how strict we want the core schemas to be: imagine a spectrum from relational database to just raw object storage. We can have a verifiable core + extensible edge
-
-Actually, I think the biggest problem right now is that I just want to build a platform, but I actually don't know exactly what to show the visistors. This means that I'm treating frontierwatch as a engineering project instead of something to actually provide value to the community. Instead, I should focus on figure out what is most important + valuable to show visitors first. If I wanted to build, just go work on [foundry]

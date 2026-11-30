@@ -18,7 +18,7 @@ Onboarding, device approval, and account management require a browser session. R
 
 Every page offers a theme switcher that toggles between dark and light. First-time visitors follow their system theme until they choose one, and the preference is stored in browser storage (`fw_theme`).
 
-Claimed handles use 3–30 lowercase ASCII letters, digits, or hyphens, with a letter or digit at each end. Admins provision `jz` directly in D1. [Reserved handles](../apps/web/src/lib/auth/handles.ts)
+Claimed handles use 3–30 lowercase ASCII letters, digits, or hyphens, with a letter or digit at each end. Admins can provision reserved or shorter handles directly in D1. [Reserved handles](../apps/web/src/lib/auth/handles.ts)
 
 Every response sets `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Content-Security-Policy` that forbids framing and limits images to the site itself. Markdown therefore renders images attached to the submission but not remote images, which are outside the immutable record. File downloads are served as attachments with `Content-Security-Policy: sandbox`.
 
