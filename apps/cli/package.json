@@ -1,6 +1,6 @@
 {
   "name": "frontierwatch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CLI for Frontierwatch, an AI-native research institute working to understand AI capabilities for safety purposes.",
   "license": "Apache-2.0",
   "homepage": "https://www.frontierwatch.institute",
