@@ -843,7 +843,10 @@ function MePage() {
                 return (
                   <tr key={provider}>
                     <td>{formatProviderName(provider)}</td>
-                    <td className={connected ? "data-table-nowrap" : "muted data-table-nowrap"}>
+                    <td
+                      data-label="Status"
+                      className={connected ? "data-table-nowrap" : "muted data-table-nowrap"}
+                    >
                       {connected ? "Connected" : "Not connected"}
                     </td>
                     <td className="data-table-action">
@@ -896,15 +899,15 @@ function MePage() {
                     <td>
                       <strong>{device.label}</strong>
                     </td>
-                    <td className="muted data-table-nowrap">
+                    <td data-label="Created" className="muted data-table-nowrap">
                       {formatDate(device.createdAt)}
                     </td>
-                    <td className="muted data-table-nowrap">
+                    <td data-label="Last used" className="muted data-table-nowrap">
                       {device.lastUsedAt
                         ? formatDate(device.lastUsedAt)
                         : "Never"}
                     </td>
-                    <td className="muted data-table-nowrap">
+                    <td data-label="Expires" className="muted data-table-nowrap">
                       {formatDate(device.expiresAt)}
                     </td>
                     <td className="data-table-action">

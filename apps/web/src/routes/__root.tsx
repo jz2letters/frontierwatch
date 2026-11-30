@@ -78,8 +78,8 @@ function SiteHeader() {
         <Link to="/submissions">submissions</Link>
         <Link to="/contributors">contributors</Link>
         <Link to="/me">me</Link>
-        <ThemeSwitcher />
       </nav>
+      <ThemeSwitcher />
     </header>
   );
 }

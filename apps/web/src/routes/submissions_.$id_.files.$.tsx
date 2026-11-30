@@ -122,7 +122,15 @@ function PdfPreview({ src, title }: { src: string; title: string }) {
       );
     case "ready":
       return (
-        <iframe className="preview-pdf" src={state.url} title={title} />
+        <>
+          <p className="note">
+            <a href={state.url} target="_blank" rel="noopener">
+              Open the PDF in a new tab
+            </a>{" "}
+            if the preview below is blank or shows only the first page.
+          </p>
+          <iframe className="preview-pdf" src={state.url} title={title} />
+        </>
       );
   }
 }

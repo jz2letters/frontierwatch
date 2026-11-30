@@ -1,6 +1,12 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useCallback, useState } from "react";
+import {
+  useCallback,
+  useState,
+  type FocusEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { formatDate } from "~/lib/format";
 import {
   getSubmissionReferences,
@@ -93,8 +99,17 @@ function ReferenceGraphPage() {
         </h2>
         <p className="graph-caption">
           <span>
-            Earlier above, later below. Hover a submission to trace what it
-            references and what cites it.
+            Earlier above, later below.
+            <span className="graph-hint-hover">
+              {" "}
+              Hover a submission to trace what it references and what cites
+              it.
+            </span>
+            <span className="graph-hint-touch">
+              {" "}
+              Tap a submission to trace what it references and what cites it.
+              Tap it again to open it.
+            </span>
           </span>
           {hasAncestors && (
             <Link
@@ -112,6 +127,7 @@ function ReferenceGraphPage() {
           )}
         </p>
         <ReferenceGraph key={graph.rootId} graph={graph} layout={layout} />
+        <ReferenceList layout={layout} />
         {graph.truncated && (
           <p className="note">
             Showing the {GRAPH_LIMIT} submissions closest to #{graph.rootId}.
@@ -133,6 +149,51 @@ function roleLabel(node: HeritageNode): string {
     case "ancestor_citation":
       return "branch";
   }
+}
+
+function ReferenceList({
+  layout,
+}: {
+  layout: ReferenceGraphLayout<HeritageNode>;
+}) {
+  return (
+    <ol className="graph-list">
+      {layout.generations.map((generation) => (
+        <li key={generation.index}>
+          <p className="graph-list-generation">GEN {generation.index}</p>
+          <ul className="rows submission-rows">
+            {layout.nodes
+              .filter((placed) => placed.generation === generation.index)
+              .map(({ node }) => (
+                <li
+                  key={node.id}
+                  className={node.relation === "root" ? "graph-list-root" : undefined}
+                >
+                  <span className="muted">#{node.id}</span>
+                  <span>
+                    <Link
+                      to={
+                        node.relation === "root"
+                          ? "/submissions/$id"
+                          : "/submissions/$id/references"
+                      }
+                      params={{ id: String(node.id) }}
+                    >
+                      {node.title ?? node.excerpt ?? "Untitled submission"}
+                    </Link>
+                  </span>
+                  <span className="muted">
+                    {roleLabel(node)} · @{node.createdBy}
+                    {node.createdBySuspended && " [suspended]"}
+                  </span>
+                  <span className="muted">{formatDate(node.createdAt)}</span>
+                </li>
+              ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 function ReferenceGraph({
@@ -181,6 +242,31 @@ function ReferenceGraph({
     return "is-dim";
   }
 
+  function traceOnHover(id: number, event: PointerEvent) {
+    if (event.pointerType === "mouse") {
+      setTracedId(id);
+    }
+  }
+
+  function clearOnHoverEnd(event: PointerEvent) {
+    if (event.pointerType === "mouse") {
+      setTracedId(null);
+    }
+  }
+
+  function traceOnKeyboardFocus(id: number, event: FocusEvent<HTMLElement>) {
+    if (event.currentTarget.matches(":focus-visible")) {
+      setTracedId(id);
+    }
+  }
+
+  function traceOnFirstTap(id: number, event: MouseEvent) {
+    if (tracedId !== id && window.matchMedia("(hover: none)").matches) {
+      event.preventDefault();
+      setTracedId(id);
+    }
+  }
+
   function edgeState(source: number, target: number): string {
     if (tracedId === null) {
       return branchIds.has(source) || branchIds.has(target) ? "is-branch" : "";
@@ -199,7 +285,7 @@ function ReferenceGraph({
       <div
         className="graph-canvas"
         style={{ width: layout.width, height: layout.height }}
-        onMouseLeave={() => setTracedId(null)}
+        onPointerLeave={clearOnHoverEnd}
       >
         <svg
           className="graph-edges"
@@ -263,9 +349,10 @@ function ReferenceGraph({
             params={{ id: String(node.id) }}
             className={`graph-card graph-card-${node.relation} ${cardState(node.id)}`}
             style={{ left: x, top: y, width: CARD_WIDTH, height: CARD_HEIGHT }}
-            onMouseEnter={() => setTracedId(node.id)}
-            onFocus={() => setTracedId(node.id)}
+            onPointerEnter={(event) => traceOnHover(node.id, event)}
+            onFocus={(event) => traceOnKeyboardFocus(node.id, event)}
             onBlur={() => setTracedId(null)}
+            onClick={(event) => traceOnFirstTap(node.id, event)}
           >
             <span className="graph-card-top">
               <span className="graph-card-id">#{node.id}</span>
